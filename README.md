@@ -2,6 +2,12 @@
 
 I build AI agents that search documents and call tools. I write regression tests for bugs that can hide behind a successful response.
 
+### RAGFlow · [Keeping images with their table rows](https://github.com/infiniflow/ragflow/pull/24387) · Merged
+
+I fixed a Go parser bug that could pair one row’s text with another row’s image. The parser counted rows inside nested HTML tables when locating images, even though it folded the nested text into the outer cell.
+
+I made images inherit that cell’s coordinates and added a [regression test for three image positions](https://github.com/infiniflow/ragflow/blob/eeff7515af8c85eee69bdc068b3a9f2fa4d3fb47/internal/parser/parser/html_media_test.go#L194-L235). In a separate local test, splitting a table into two chunks swapped their images before the fix. Afterward, each chunk kept its own image.
+
 ### RAGFlow · [OvisOCR3 for PDFs and images](https://github.com/infiniflow/ragflow/pull/24184) · Merged
 
 I connected RAGFlow’s model selector to a Go OCR driver. When a user requests just page 2 of a PDF, the extracted text and tables still point to page 2 in the original document.
