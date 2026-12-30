@@ -1,7 +1,5 @@
 # Yasin Liu
 
-I build AI agents that search documents and call tools. I write regression tests for bugs that can hide behind a successful response.
-
 ### RAGFlow · [Keeping images with their table rows](https://github.com/infiniflow/ragflow/pull/24387) · Merged
 
 I fixed a Go parser bug that could pair one row’s text with another row’s image. The parser counted rows inside nested HTML tables when locating images, even though it folded the nested text into the outer cell.
