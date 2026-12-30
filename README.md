@@ -2,6 +2,12 @@
 
 I build AI agents that search documents and call tools. I write regression tests for bugs that can hide behind a successful response.
 
+### RAGFlow · [OvisOCR3 for PDFs and images](https://github.com/infiniflow/ragflow/pull/24184) · Merged
+
+I connected RAGFlow’s model selector to a Go OCR driver. When a user requests just page 2 of a PDF, the extracted text and tables still point to page 2 in the original document.
+
+In a local test with a two-page inventory report, OvisOCR3 returned only the items on the requested page. The [regression tests](https://github.com/infiniflow/ragflow/blob/6daeed7154240598f1c9b3f14b110b99628ee91f/internal/ingestion/component/ovisocr3_dispatch_test.go#L35-L116) also check that nine invalid selections, including a model belonging to another tenant, send zero requests to the OCR server.
+
 ### RAGFlow · [PaddleOCR model routing in Go](https://github.com/infiniflow/ragflow/pull/24089) · Merged
 
 A PDF could parse successfully on the wrong OCR instance. I traced the selection back to a dropped model ID, kept tenant access checks in the request path, and verified which credentials reached the OCR server.
