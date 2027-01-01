@@ -1,5 +1,17 @@
 # Yasin Liu
 
+### RAGFlow · [Preserving search terms that start with `user`](https://github.com/infiniflow/ragflow/pull/24538) · Merged
+
+Searching for `user_id` sent `_id` to the retrieval service. The Go adapter treated any leading `user` as a chat role, even when it was part of the query.
+
+I made the role marker require a colon. The [13 regression cases](https://github.com/infiniflow/ragflow/blob/df5bdae8a5caee09263db87bc28ff8810cd68377/internal/agent/tool/retrieval_nlp_test.go#L245-L265) cover ordinary search terms, both `:` and `：`, and Unicode whitespace around the delimiter.
+
+### RAGFlow · [Routing PDFs to the selected MonkeyOCR instance](https://github.com/infiniflow/ragflow/pull/24212) · Merged
+
+I used two local HTTP servers to reproduce a routing bug. Selecting one MonkeyOCR instance in the parser settings could send the PDF to the other server.
+
+I carried the selected model ID from the React form through the Go dispatcher. The [regression tests](https://github.com/infiniflow/ragflow/blob/4105cee2a5dc0a1a7aa36ad23fcfc6e1be0374da/internal/ingestion/component/pdf_parser_model_test.go#L329-L418) check that a missing, disabled or inaccessible model stops the request before the PDF leaves the application.
+
 ### RAGFlow · [Keeping images with their table rows](https://github.com/infiniflow/ragflow/pull/24387) · Merged
 
 I fixed a Go parser bug that could pair one row’s text with another row’s image. The parser counted rows inside nested HTML tables when locating images, even though it folded the nested text into the outer cell.
